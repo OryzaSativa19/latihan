@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Sepak Bola Interaktif</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background-color: #f4f4f4; }
+        
+        /* Navbar & Dropdown */
+        nav { background: #1a1a1a; display: flex; justify-content: center; position: sticky; top: 0; }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; }
+        nav li { position: relative; }
+        nav a { color: white; display: block; padding: 15px 25px; text-decoration: none; cursor: pointer; }
+        nav a:hover { background: #e74c3c; }
+        .dropdown { display: none; position: absolute; background: #333; min-width: 180px; z-index: 10; }
+        .dropdown a { padding: 10px; border-bottom: 1px solid #444; }
+        nav li:hover .dropdown { display: block; }
+
+        /* Konten */
+        .container { max-width: 900px; margin: 30px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); min-height: 400px; }
+        .berita-img { width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 15px; }
+        h2 { color: #2c3e50; border-left: 5px solid #e74c3c; padding-left: 10px; }
+        
+        footer { text-align: center; padding: 20px; background: #1a1a1a; color: white; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a onclick="gantiKonten('beranda')">Beranda</a></li>
+        <li>
+            <a>Liga ▼</a>
+            <div class="dropdown">
+                <a onclick="gantiKonten('indonesia')">Liga TNT</a>
+                <a onclick="gantiKonten('inggris')">Liga JST</a>
+                <a onclick="gantiKonten('spanyol')">Liga Smartfren</a>
+            </div>
+        </li>
+        <li><a onclick="gantiKonten('klasemen')">Klasemen</a></li>
+    </ul>
+</nav>
+
+<div class="container" id="isi-halaman">
+    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1000" class="berita-img">
+    <h2>Selamat Datang di Portal Bola Alan V.2</h2>
+    <p>Pilih menu liga di atas untuk melihat berita terbaru dari kompetisi favoritmu.</p>
+</div>
+
+<footer>
+    &copy; 2026 Alan X Brilian Project
+</footer>
+
+<script>
+    // Fungsi untuk mengganti isi halaman secara dinamis
+    function gantiKonten(halaman) {
+        let konten = document.getElementById('isi-halaman');
+
+        if (halaman === 'beranda') {
+            konten.innerHTML = `
+                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1000" class="berita-img">
+                <h2>Beranda Utama</h2>
+                <p>Ini adalah halaman utama portal berita sepak bola kami.</p>
+            `;
+        } 
+        else if (halaman === 'indonesia') {
+            konten.innerHTML = `
+                <img src="https://images.unsplash.com/photo-1518091043644-c1d445bcc97a?q=80&w=1000" class="berita-img">
+                <h2>Berita Liga Indonesia</h2>
+                <p><b>Persija vs Persib:</b> Derby panas akan tersaji akhir pekan ini di GBK...</p>
+                <p><b>Update Timnas:</b> Persiapan menjelang kualifikasi ronde ketiga semakin intens.</p>
+            `;
+        } 
+        else if (halaman === 'inggris') {
+            konten.innerHTML = `
+                <img src="https://images.unsplash.com/photo-1510051644265-934cb891d98e?q=80&w=1000" class="berita-img">
+                <h2>Berita Liga Inggris (Premier League)</h2>
+                <p>Manchester City masih kokoh di puncak klasemen sementara.</p>
+                <p>Liverpool dan Arsenal terus membayangi dengan selisih poin tipis.</p>
+            `;
+        }
+        else if (halaman === 'klasemen') {
+            konten.innerHTML = `
+                <h2>Klasemen Sementara</h2>
+                <table border="1" width="100%" style="border-collapse: collapse; text-align: center;">
+                    <tr style="background: #eee;">
+                        <th>Pos</th><th>Tim</th><th>Main</th><th>Poin</th>
+                    </tr>
+                    <tr><td>1</td><td>Man City</td><td>30</td><td>75</td></tr>
+                    <tr><td>2</td><td>Arsenal</td><td>30</td><td>73</td></tr>
+                    <tr><td>3</td><td>Liverpool</td><td>30</td><td>72</td></tr>
+                </table>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>
